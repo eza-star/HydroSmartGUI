@@ -33,6 +33,32 @@ namespace HydroSmart.Services
             return c;
         }
 
+        public string BuatRekomendasi(double ph, int tds, double suhu,
+            double phMin, double phMax, int tdsMin, int tdsMax)
+        {
+            List<string> rekomendasi = new List<string>();
+
+            if (ph < phMin)
+                rekomendasi.Add("pH terlalu rendah: naikkan pH larutan menggunakan larutan pH Up secara bertahap dan cek ulang.");
+            else if (ph > phMax)
+                rekomendasi.Add("pH terlalu tinggi: turunkan pH larutan menggunakan larutan pH Down secara bertahap dan cek ulang.");
+
+            if (tds < tdsMin)
+                rekomendasi.Add("TDS terlalu rendah: tambahkan nutrisi AB Mix sesuai takaran tanaman, lalu aduk dan ukur kembali.");
+            else if (tds > tdsMax)
+                rekomendasi.Add("TDS terlalu tinggi: kurangi konsentrasi nutrisi dengan menambahkan air bersih secara bertahap, lalu ukur kembali.");
+
+            if (suhu < 18)
+                rekomendasi.Add("Suhu air terlalu rendah: pindahkan sistem ke lokasi yang lebih hangat atau gunakan penghangat air hidroponik.");
+            else if (suhu > 30)
+                rekomendasi.Add("Suhu air terlalu tinggi: turunkan suhu menggunakan shading, pendingin air, atau aerator tambahan.");
+
+            if (rekomendasi.Count == 0)
+                return "Semua parameter sudah sesuai. Pertahankan kondisi larutan dan lakukan monitoring dengan rutin.";
+
+            return string.Join("\r\n", rekomendasi);
+        }
+
         public bool Hapus(int id)
         {
             CatatanNutrisi catatan = _data.Find(c => c.Id == id);

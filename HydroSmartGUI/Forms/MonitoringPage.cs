@@ -34,7 +34,7 @@ namespace HydroSmart.Forms
             _grid.Rows.Clear();
             foreach (CatatanNutrisi c in L.Nutrisi.Semua())
             {
-                _grid.Rows.Add(c.Id, c.Waktu.ToString("dd-MM-yyyy HH:mm"), c.PH.ToString("0.0"),
+                _grid.Rows.Add(c.Id, c.NamaTanaman, c.Waktu.ToString("dd-MM-yyyy HH:mm"), c.PH.ToString("0.0"),
                     c.Tds, c.Suhu.ToString("0.0"), c.StatusPH, c.StatusTds, c.StatusSuhu);
             }
             _grid.ClearSelection();
@@ -55,8 +55,21 @@ namespace HydroSmart.Forms
                 (double)_numPh.Value, (int)_numTds.Value, (double)_numSuhu.Value,
                 tanaman.PhMin, tanaman.PhMax, tanaman.TdsMin, tanaman.TdsMax);
 
-            _lblRingkas.Text = string.Format("pH: {0}\r\nTDS: {1}\r\nSuhu: {2} C",
-                c.StatusPH, c.StatusTds, c.StatusSuhu);
+            string rekomendasi = L.Nutrisi.BuatRekomendasi(
+                (double)_numPh.Value, (int)_numTds.Value, (double)_numSuhu.Value,
+                tanaman.PhMin, tanaman.PhMax, tanaman.TdsMin, tanaman.TdsMax);
+
+            _lblRingkas.Text = string.Format(
+                "pH: {0}\r\nTDS: {1}\r\nSuhu: {2}\r\n\r\nRekomendasi Penanganan:\r\n{3}",
+                c.StatusPH, c.StatusTds, c.StatusSuhu, rekomendasi);
+            _lblRingkas.ForeColor = c.StatusPH == "Normal" && c.StatusTds == "Normal" && c.StatusSuhu == "Normal"
+                ? System.Drawing.Color.FromArgb(46, 125, 50)
+                : System.Drawing.Color.FromArgb(198, 40, 40);
+            _lblRingkas.AutoSize = false;
+            _lblRingkas.Dock = DockStyle.Fill;
+            _lblRingkas.TextAlign = System.Drawing.ContentAlignment.TopLeft;
+            _lblRingkas.Padding = new Padding(11, 6, 11, 6);
+            _lblRingkas.Refresh();
             MuatGrid();
         }
 

@@ -8,8 +8,8 @@ namespace HydroSmart.Models
 
         public override string Jenis { get { return "Selada"; } }
         public override int UmurPanenHari { get { return 25; } }
-        public override double PhMin { get { return 5.5; } }
-        public override double PhMax { get { return 6.5; } }
+        public override double PhMin { get { return 6.0; } }
+        public override double PhMax { get { return 7.0; } }
         public override int TdsMin { get { return 560; } }
         public override int TdsMax { get { return 840; } }
 

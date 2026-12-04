@@ -49,6 +49,7 @@ namespace HydroSmart.Forms
             dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
             dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn9 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)_numPh).BeginInit();
             ((System.ComponentModel.ISupportInitialize)_numTds).BeginInit();
             ((System.ComponentModel.ISupportInitialize)_numSuhu).BeginInit();
@@ -216,6 +217,7 @@ namespace HydroSmart.Forms
             // _hasil
             // 
             _hasil.BackColor = Color.FromArgb(247, 251, 247);
+            _hasil.BorderStyle = BorderStyle.FixedSingle;
             _hasil.Controls.Add(_lblRingkas);
             _hasil.Location = new Point(444, 85);
             _hasil.Name = "_hasil";
@@ -225,9 +227,13 @@ namespace HydroSmart.Forms
             // 
             // _lblRingkas
             // 
-            _lblRingkas.Location = new Point(20, 7);
+            _lblRingkas.AutoSize = false;
+            _lblRingkas.Dock = DockStyle.Fill;
+            _lblRingkas.Location = new Point(0, 0);
             _lblRingkas.Name = "_lblRingkas";
-            _lblRingkas.Size = new Size(386, 185);
+            _lblRingkas.Size = new Size(430, 204);
+            _lblRingkas.TextAlign = ContentAlignment.TopLeft;
+            _lblRingkas.Padding = new Padding(11, 6, 11, 6);
             _lblRingkas.TabIndex = 1;
             _lblRingkas.Text = "Isi pengukuran lalu klik tombol Simpan dan Evaluasi.";
             _lblRingkas.Click += _lblRingkas_Click;
@@ -250,7 +256,7 @@ namespace HydroSmart.Forms
             _grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             _grid.ColumnHeadersHeight = 30;
             _grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            _grid.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8 });
+            _grid.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn9, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8 });
             _grid.EnableHeadersVisualStyles = false;
             _grid.Location = new Point(24, 310);
             _grid.MultiSelect = false;
@@ -315,6 +321,13 @@ namespace HydroSmart.Forms
             // dataGridViewTextBoxColumn8
             // 
             dataGridViewTextBoxColumn8.HeaderText = "Status Suhu";
+            // 
+            // dataGridViewTextBoxColumn9
+            // 
+            dataGridViewTextBoxColumn9.HeaderText = "Tanaman";
+            dataGridViewTextBoxColumn9.MinimumWidth = 6;
+            dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
+            dataGridViewTextBoxColumn9.ReadOnly = true;
             dataGridViewTextBoxColumn8.MinimumWidth = 6;
             dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
             dataGridViewTextBoxColumn8.ReadOnly = true;
@@ -356,5 +369,6 @@ namespace HydroSmart.Forms
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
     }
 }
