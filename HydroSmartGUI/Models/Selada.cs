@@ -7,7 +7,7 @@ namespace HydroSmart.Models
         public Selada(string nama, string lokasi, DateTime tanggalTanam) : base(nama, lokasi, tanggalTanam) { }
 
         public override string Jenis { get { return "Selada"; } }
-        public override int UmurPanenHari { get { return 35; } }
+        public override int UmurPanenHari { get { return 25; } }
         public override double PhMin { get { return 5.5; } }
         public override double PhMax { get { return 6.5; } }
         public override int TdsMin { get { return 560; } }

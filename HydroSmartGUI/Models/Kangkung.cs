@@ -7,7 +7,7 @@ namespace HydroSmart.Models
         public Kangkung(string nama, string lokasi, DateTime tanggalTanam) : base(nama, lokasi, tanggalTanam) { }
 
         public override string Jenis { get { return "Kangkung"; } }
-        public override int UmurPanenHari { get { return 25; } }
+        public override int UmurPanenHari { get { return 20; } }
         public override double PhMin { get { return 5.5; } }
         public override double PhMax { get { return 6.5; } }
         public override int TdsMin { get { return 1050; } }

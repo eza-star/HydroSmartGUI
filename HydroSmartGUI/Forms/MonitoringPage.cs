@@ -110,5 +110,20 @@ namespace HydroSmart.Forms
         {
 
         }
+
+        private void _lblHasil_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void _lblJudul_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void _lblRingkas_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
