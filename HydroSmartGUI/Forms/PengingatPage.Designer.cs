@@ -96,7 +96,7 @@ namespace HydroSmart.Forms
             // 
             _cmbKegiatan.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbKegiatan.FormattingEnabled = true;
-            _cmbKegiatan.Items.AddRange(new object[] { "CekpH", "GantiNutrisi", "Pembersihan", "Penyiraman" });
+            _cmbKegiatan.Items.AddRange(new object[] { "CekpH", "CekTDS", "CekAir" });
             _cmbKegiatan.Location = new Point(292, 83);
             _cmbKegiatan.Name = "_cmbKegiatan";
             _cmbKegiatan.Size = new Size(250, 31);
